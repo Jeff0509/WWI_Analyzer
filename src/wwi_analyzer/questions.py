@@ -60,7 +60,9 @@ def interpret(question: str) -> dict:
     model = os.getenv("WWI_MODEL_NAME")
     if not model:
         raise ValueError("Set WWI_MODEL_NAME when configuring a model endpoint.")
-    catalog = json.loads(Path("metadata/catalog.json").read_text(encoding="utf-8"))
+    metadata = Path("metadata")
+    catalog = json.loads((metadata / "catalog.json").read_text(encoding="utf-8"))
+    guidance = (metadata / "sql-guidance.md").read_text(encoding="utf-8-sig")
     objects = {"Invoices", "InvoiceLines", "Orders", "Customers", "StockItemHoldings", "StockItems"}
     fields = {"InvoiceDate", "InvoiceID", "ExtendedPrice", "TaxAmount", "OrderDate",
               "CustomerID", "CustomerName", "StockItemID", "StockItemName", "QuantityOnHand"}
@@ -76,6 +78,11 @@ def interpret(question: str) -> dict:
         "Customer refers to the purchasing customer. If any requested measure, filter, or sort "
         "cannot be represented, or intent is ambiguous, return only a clarification string field. "
         "Do not return SQL or guess data dates. Relevant schema: " + ", ".join(schema)
+        + "\n\nUse the project guide below to interpret business terminology and defaults. "
+        "The JSON contract and supported options above take precedence. "
+        "The guide's execution, retry, and reporting steps are outside your role. "
+        "If a request needs an unsupported metric or workflow, return a clarification.\n\n"
+        + guidance
     )
     headers = {"Content-Type": "application/json"}
     if token := os.getenv("WWI_MODEL_API_KEY"):

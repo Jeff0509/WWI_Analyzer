@@ -1,5 +1,7 @@
 # WideWorldImporters data dictionary
 
+See [SQL analysis guidance](sql-guidance.md) for the project rules on writing queries, validating results, and reporting findings.
+
 [catalog.json](catalog.json) records the schema visible to the configured SQL login. This guide adds business meanings and SQL generation rules. The live catalog determines which identifiers exist. The business interpretations draw on the [Microsoft WideWorldImporters OLTP catalog](https://learn.microsoft.com/en-us/sql/samples/wide-world-importers-oltp-database-catalog?view=sql-server-ver17).
 
 ## Table grain and vocabulary

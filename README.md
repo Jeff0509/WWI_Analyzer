@@ -2,6 +2,8 @@
 
 See [the data dictionary](metadata/README.md) for the live schema export and rules for generating SQL from natural language.
 
+The [SQL analysis guide](metadata/sql-guidance.md) directs repository work through AGENTS.md and is included in the configured model's interpretation prompt. The model receives the guide along with the question and relevant schema names. Python still controls which metrics and SQL are supported. The built-in interpreter uses fixed question patterns.
+
 ## Run the local web app
 
 From this directory in PowerShell:
