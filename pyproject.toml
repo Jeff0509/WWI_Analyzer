@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wwi-analyzer"
+version = "0.1.0"
+description = "A small Python client for the local WideWorldImporters SQL Server database."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyodbc>=5.1,<6"]
+
+[project.optional-dependencies]
+web = ["streamlit>=1.40,<2"]
+
+[project.scripts]
+wwi-analyzer = "wwi_analyzer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
